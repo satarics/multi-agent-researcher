@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+requests
+pydantic
+chromadb
+transformers
+accelerate
+bitsandbytes
+torch

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Researcher</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Мультиагентная система исследования</h1>
+            <p>Автоматизированный сбор, анализ и структурирование информации</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="queryInput" placeholder="Введите сложный исследовательский запрос...">
+            <button id="submitBtn">Запустить исследование</button>
+        </div>
+
+        <div class="history-panel" id="historyPanel">
+            <h3>История исследований</h3>
+            <div class="history-list" id="historyList">
+                <p class="history-empty">История пуста. Запустите первое исследование!</p>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <div class="panel">
+                <h2>Ход выполнения</h2>
+                <div class="logs-stream" id="logsStream">
+                    <p style="color: var(--text-muted); text-align: center; margin-top: 50px;">
+                        Введите запрос, чтобы начать работу агентов...
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>
+                    Результат
+                    <button id="exportBtn" class="export-btn" style="display:none;">Экспорт JSON</button>
+                </h2>
+                <div class="status-badge" id="statusBadge">Статус: Ожидание</div>
+                <div class="report-content" id="reportBox">
+                    Здесь появится итоговый отчет после завершения анализа.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

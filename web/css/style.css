@@ -1,0 +1,335 @@
+:root {
+    --bg-dark: #1e1e2e;
+    --panel-bg: #252538;
+    --text-main: #cdd6f4;
+    --text-muted: #7f849c;
+    --accent-blue: #89b4fa;
+    --agent-system: #f38ba8;
+    --agent-planner: #fab387;
+    --agent-researcher: #a6e3a1;
+    --agent-critic: #f9e2af;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header h1 {
+    margin: 0 0 5px 0;
+    color: var(--accent-blue);
+    font-size: 24px;
+}
+
+header p {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    background: var(--panel-bg);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.search-box input {
+    flex: 1;
+    background: #11111b;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--text-main);
+    font-size: 16px;
+    outline: none;
+}
+
+.search-box button {
+    background: var(--accent-blue);
+    color: #11111b;
+    border: none;
+    border-radius: 8px;
+    padding: 0 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.search-box button:hover {
+    opacity: 0.9;
+}
+
+/* Комната агентов */
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    height: 600px;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 18px;
+    border-bottom: 1px solid #45475a;
+    padding-bottom: 10px;
+    color: var(--accent-blue);
+}
+
+.logs-stream {
+    flex: 1;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 5px;
+    scrollbar-gutter: stable both-edges;
+    min-height: 0;
+}
+
+/* Для надежности — всегда показываем скроллбар когда нужно */
+.logs-stream::-webkit-scrollbar {
+    width: 8px;
+}
+
+.logs-stream::-webkit-scrollbar-track {
+    background: #1e1e2e;
+    border-radius: 4px;
+}
+
+.logs-stream::-webkit-scrollbar-thumb {
+    background: #45475a;
+    border-radius: 4px;
+}
+
+.logs-stream::-webkit-scrollbar-thumb:hover {
+    background: #585b70;
+}
+
+/* Стилизация мыслей конкретных агентов */
+.log-card {
+    background: #11111b;
+    border-left: 4px solid var(--text-muted);
+    border-radius: 4px;
+    padding: 12px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.log-card.agent-System { border-left-color: var(--agent-system); }
+.log-card.agent-Planner { border-left-color: var(--agent-planner); }
+.log-card.agent-Researcher { border-left-color: var(--agent-researcher); }
+.log-card.agent-Critic { border-left-color: var(--agent-critic); }
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.agent-name {
+    font-weight: bold;
+}
+
+.step-type {
+    text-transform: uppercase;
+    font-size: 10px;
+    background: #313244;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.log-content {
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.report-content {
+    flex: 1;
+    overflow-y: auto;
+    background: #11111b;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.status-badge {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    background: #313244;
+}
+
+.status-active { background: #fab387; color: #11111b; }
+.status-completed { background: #a6e3a1; color: #11111b; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Панель истории */
+.history-panel {
+    background: var(--panel-bg);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.history-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: var(--accent-blue);
+}
+
+/* Список истории с кастомным скроллбаром */
+.history-list {
+    display: flex;
+    flex-wrap: nowrap;         /* Убираем перенос — делаем горизонтальную ленту */
+    gap: 10px;
+    max-height: 80px;          /* Чуть компактнее */
+    overflow-x: auto;          /* Горизонтальный скролл вместо вертикального */
+    overflow-y: hidden;
+    padding-bottom: 8px;       /* Место под скроллбар */
+    scroll-behavior: smooth;   /* Плавная прокрутка */
+}
+
+/* 🎨 Кастомный скроллбар для истории */
+.history-list::-webkit-scrollbar {
+    height: 6px;               /* Тонкий горизонтальный ползунок */
+}
+.history-list::-webkit-scrollbar-track {
+    background: #11111b;       /* Тёмная дорожка */
+    border-radius: 3px;
+}
+.history-list::-webkit-scrollbar-thumb {
+    background: #45475a;       /* Серый ползунок */
+    border-radius: 3px;
+    transition: background 0.2s;
+}
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);  /* При наведении — синий акцент */
+}
+
+/* Элементы истории (карточки) */
+.history-item {
+    background: #11111b;
+    border: 1px solid #45475a;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;            /* Не сжимаем карточки */
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.history-item:hover {
+    border-color: var(--accent-blue);
+    background: #313244;
+    transform: translateY(-2px);  /* Лёгкий подъём при наведении */
+    box-shadow: 0 4px 8px rgba(137, 180, 250, 0.15);
+}
+.history-item.active {
+    border-color: var(--accent-blue);
+    background: #313244;
+    box-shadow: 0 0 0 2px rgba(137, 180, 250, 0.3);
+}
+.history-empty {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0;
+    padding: 10px;
+}
+
+/* Кнопка экспорта */
+.export-btn {
+    float: right;
+    background: #a6e3a1;
+    color: #11111b;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.export-btn:hover {
+    opacity: 0.8;
+}
+
+/* Стили для Smart Documentation (структурированный отчет) */
+.smart-report h3 {
+    color: var(--accent-blue);
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #45475a;
+    padding-bottom: 4px;
+}
+.smart-report p {
+    line-height: 1.6;
+    color: var(--text-main);
+}
+.smart-report ul {
+    padding-left: 20px;
+    margin: 8px 0;
+}
+.smart-report li {
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+.source-item {
+    color: var(--agent-researcher);
+    font-family: monospace;
+    background: #11111b;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+.critic-box {
+    background: rgba(249, 226, 175, 0.1);
+    border-left: 3px solid var(--agent-critic);
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+.recommendation-box {
+    background: rgba(166, 227, 161, 0.1);
+    border-left: 3px solid var(--agent-researcher);
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 15px;
+    font-size: 14px;
+}

@@ -1,0 +1,30 @@
+# Базы данных
+*.db
+chroma_db/
+
+# Бинарные файлы и зависимости
+cloudflared
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+
+# Go
+/backend/researcher.db
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+EOF
